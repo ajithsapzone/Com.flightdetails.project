@@ -1,0 +1,145 @@
+<mvc:View controllerName="com.flight.info.fioriui5demo.controller.Flight"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"  
+	xmlns:f="sap.f" 	
+	xmlns:fb="sap.ui.comp.filterbar" 
+	xmlns:core="sap.ui.core">
+    <Page id="page">
+    		<!-- <customHeader> -->
+			<Toolbar id="_IDGenToolbar">
+				<Button id="_IDGenButton" type="Back" press="onPressback" />
+				<ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+				<Title id="_IDGenTitle" text="{i18n>title}" level="H1"/>
+				<ToolbarSpacer id="_IDGenToolbarSpacer2"/>
+				<Button id="_IDGenButton1" icon="sap-icon://save" type="Transparent" press="onPressSave" ariaLabelledBy="editButtonLabel"/>
+			</Toolbar>
+
+				<!-- <f:header> -->
+				<f:DynamicPageHeader id="_IDGenDynamicPageHeader">
+					<f:content>
+						<fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search="onSearch" filterChange="onFilterChange" afterVariantLoad="onAfterVariantLoad">
+							<fb:filterGroupItems>
+								<fb:FilterGroupItem name="Name" label="Name" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="Name"
+											selectionChange="onSelectionChange"
+											items="{
+												path: '{flightDetails>/Companydata/Companyid}',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{key}" text="{name}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+								<fb:FilterGroupItem name="Category" label="Category" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="Category"
+											selectionChange="onSelectionChange"
+											items="{
+												path: '{flightDetails>/Companydata/Companyname}',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{key}" text="{name}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+								<fb:FilterGroupItem name="SupplierName" label="SupplierName" groupName="Group1" visibleInFilterBar="true">
+									<fb:control>
+										<MultiComboBox
+											name="SupplierName"
+											selectionChange="onSelectionChange"
+											items="{
+												path: '{flightDetails>/Companydata/Companyaddress}',
+												templateShareable: true
+											}"
+										>
+											<core:Item key="{key}" text="{name}"/>
+										</MultiComboBox>
+									</fb:control>
+								</fb:FilterGroupItem>
+							</fb:filterGroupItems>
+						</fb:FilterBar>
+					</f:content>
+				</f:DynamicPageHeader>
+
+			<!-- </f:header> -->
+
+    <content>
+		<!-- <Label id="_IDGenLabel" text="Company Name" required="true" labelFor="CompanyInput" />
+			<Input id="CompanyInput"
+			placeholder="{i18n>Inputlabel}"
+			value="{flightDetails>/Companydata/Companyname}">
+			</Input>
+
+    		    <Button id="acceptButton" type="Accept" icon='sap-icon://accept' class='sapUiSmallMarginend'
+						text="{i18n>acceptButtonText}"
+						press="onacceptbtnPress">
+				</Button>
+                <Button id="rejectButton" type="Reject" class='sapUiSmallMarginend'
+						text="Reject"
+						press="onrejectbtnPress"
+						ariaDescribedBy="rejectButtonDescription genericButtonDescription">
+					<layoutData>
+						<FlexItemData id="_IDGenFlexItemData" growFactor="1" />
+					</layoutData>
+				</Button>
+				<Button id="comingSoonButton" text="Coming Soon" class='sapUiSmallMarginend'
+						press="oncomingSoonbtnPress"
+						ariaDescribedBy="comingSoonButtonDescription genericButtonDescription"
+						enabled="true">
+					<layoutData>
+						<FlexItemData id="_IDGenFlexItemData1" growFactor="1" />
+					</layoutData>
+				</Button> -->
+
+
+				<Table
+					id="table"
+					inset="false"
+					binding="{flightDetails>/Companydata}">
+					<columns>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Company ID"/>			
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Company Name"/>
+						</Column>
+						<Column minScreenWidth="Tablet" demandPopin="true">
+							<Text text="Company Address"/>
+						</Column>
+					</columns>
+
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<ObjectIdentifier title="{flightDetails>/Companydata/Companyid}" text="{flightDetails>/Companydata/Companyname}"/>
+								<Text text="{flightDetails>/Companydata/Companyname}" />
+								<Text text="{flightDetails>/Companydata/Companyaddress}" />
+							</cells>
+						</ColumnListItem>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<ObjectIdentifier title="{flightDetails>/Companydata/Companyid1}" text="{flightDetails>/Companydata/Companyname1}"/>
+								<Text text="{flightDetails>/Companydata/Companyname1}" />
+								<Text text="{flightDetails>/Companydata/Companyaddress1}" />
+							</cells>
+						</ColumnListItem>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<ObjectIdentifier title="{flightDetails>/Companydata/Companyid2}" text="{flightDetails>/Companydata/Companyname2}"/>
+								<Text text="{flightDetails>/Companydata/Companyname2}" />
+								<Text text="{flightDetails>/Companydata/Companyaddress2}" />
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+
+
+    </content>
+    </Page>
+</mvc:View>
+
