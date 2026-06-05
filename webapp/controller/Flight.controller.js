@@ -7,7 +7,7 @@ sap.ui.define([
     "sap/ui/model/json/JSONModel",
     "com/flight/info/fioriui5demo/model/models"
 
-], (Controller, MessageToast, MessageBox, Filter, FilterOperator, JSONModel, models ) => {
+], (Controller, MessageToast, MessageBox, Filter, FilterOperator, JSONModel, models) => {
     "use strict";
 
     return Controller.extend("com.flight.info.fioriui5demo.controller.Flight", {
@@ -21,6 +21,9 @@ sap.ui.define([
             var OMasterdata = new JSONModel();
             this.getView().setModel(OMasterdata, "Masterdata");
 
+            var oFilterModel = new JSONModel();
+            this.getView().setModel(oFilterModel, "formData");
+
             var Localmodel = {
                 Jsonsample: {
                     Empid: "KEY001",
@@ -29,16 +32,18 @@ sap.ui.define([
                     MobNo: "872329812"
                 },
                 Companydata: {
-                    Companyid: "KEYUSH007",
+                    Companyid: "KEYUSH001",
                     Companyname: "Keyush India Private Ltd",
                     Companyaddress: "Mumbai",
-                    Companyid1: "KEYUSH008",
+                    Companyid1: "ENSETU001",
                     Companyname1: "Ensetu Solution",
                     Companyaddress1: "Bangalore",
-                    Companyid2: "KEYUSH009",
+                    Companyid2: "INDIA001",
                     Companyname2: "India Private Ltd",
-                    Companyaddress2: "Madurai"
-
+                    Companyaddress2: "Madurai",
+                    Companyid3: "TATA001",
+                    Companyname3: "TATA Consultancy Services",
+                    Companyaddress3: "Pune"
                 }
             }
 
@@ -52,10 +57,13 @@ sap.ui.define([
                     MobNo: "872329812"
                 }
             }
+
             this.getView().getModel("Masterdata").setData(InterModel);
-    
-            var oFormModel = new JSONModel(oFormData);
-            
+
+             var oFormModel = models.formsetdata();
+             this.getView().getModel("formData").setData(oFormModel);
+
+
         },
         onacceptbtnPress: function () {
             //  this.getView().byId("progress").setPercentValue(50);
@@ -99,7 +107,7 @@ sap.ui.define([
         onPressback: function () {
             this.getView().byId("_IDGenToolbar");
         },
-        
+
         onSelectionChange: function (oEvent) {
             this.oSmartVariantManagement.currentVariantSetModified(true);
             this.oFilterBar.fireFilterChange(oEvent);

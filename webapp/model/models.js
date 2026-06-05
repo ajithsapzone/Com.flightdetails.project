@@ -18,18 +18,26 @@ sap.ui.define([
             
             formsetdata: function () {
                 let oFormData = {
-                    "Flightname": [
+                    "Companysetname": [
                         {
-                            "Name": "Air India",
+                            "Name": "Keyush India Private Ltd",
+                            "Key": "KEYUSH001",
+                            "Icon": "sap-icon://paper-plane"
                         },
                         {
-                            "Name": "Indigo",
+                            "Name": "Ensetu Solution",
+                            "Key": "ENSETU001",
+                            "Icon": "sap-icon://add-document"
                         },
                         {
-                            "Name": "SpiceJet",
+                            "Name": "India Private Ltd",
+                            "Key": "INDIA001",
+                            "Icon": "sap-icon://add"
                         },
                         {
-                            "Name": "Vistara",
+                            "Name": "TATA Consultancy Services",
+                            "Key": "TATA001",
+                            "Icon": "sap-icon://lightbulb"
                         },
                     ]
                 }

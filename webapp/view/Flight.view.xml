@@ -21,16 +21,15 @@
 							<fb:filterGroupItems>
 								<fb:FilterGroupItem name="Name" label="Name" groupName="Group1" visibleInFilterBar="true">
 									<fb:control>
-										<MultiComboBox
-											name="Name"
-											selectionChange="onSelectionChange"
-											items="{
-												path: '{flightDetails>/Companydata/Companyid}',
-												templateShareable: true
-											}"
-										>
-											<core:Item key="{key}" text="{name}"/>
-										</MultiComboBox>
+									<Select
+										forceSelection="true"
+										selectedKey="KEYUSH001"
+										items="{
+										path: 'formData>/Companysetname'
+										}">
+										<core:ListItem key="{formData>Key}" text="{formData>Name}" 
+										icon="{formData>Icon}"/>
+									</Select>
 									</fb:control>
 								</fb:FilterGroupItem>
 								<fb:FilterGroupItem name="Category" label="Category" groupName="Group1" visibleInFilterBar="true">
@@ -133,6 +132,13 @@
 								<ObjectIdentifier title="{flightDetails>/Companydata/Companyid2}" text="{flightDetails>/Companydata/Companyname2}"/>
 								<Text text="{flightDetails>/Companydata/Companyname2}" />
 								<Text text="{flightDetails>/Companydata/Companyaddress2}" />
+							</cells>
+						</ColumnListItem>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<ObjectIdentifier title="{flightDetails>/Companydata/Companyid3}" text="{flightDetails>/Companydata/Companyname3}"/>
+								<Text text="{flightDetails>/Companydata/Companyname3}" />
+								<Text text="{flightDetails>/Companydata/Companyaddress3}" />
 							</cells>
 						</ColumnListItem>
 					</items>
